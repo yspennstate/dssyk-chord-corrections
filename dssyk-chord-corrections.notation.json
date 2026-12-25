@@ -1,0 +1,746 @@
+{
+  "labels": {
+    "def:Cz": [
+      "5",
+      "10",
+      "section*.70"
+    ],
+    "def:D": [
+      "3",
+      "5",
+      "section*.38"
+    ],
+    "def:Delta": [
+      "4",
+      "8",
+      "section*.58"
+    ],
+    "def:Dp": [
+      "6",
+      "5",
+      "section*.42"
+    ],
+    "def:Dyck": [
+      "3",
+      "5",
+      "section*.37"
+    ],
+    "def:E0": [
+      "5",
+      "9",
+      "section*.64"
+    ],
+    "def:EG": [
+      "2",
+      "3",
+      "section*.24"
+    ],
+    "def:EPQ": [
+      "4",
+      "8",
+      "section*.59"
+    ],
+    "def:F": [
+      "2",
+      "4",
+      "section*.29"
+    ],
+    "def:Gsigma": [
+      "2",
+      "4",
+      "section*.25"
+    ],
+    "def:H": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "def:He": [
+      "1",
+      "3",
+      "section*.20"
+    ],
+    "def:Lh": [
+      "13",
+      "10",
+      "section*.71"
+    ],
+    "def:M": [
+      "1",
+      "1",
+      "section*.9"
+    ],
+    "def:Oh": [
+      "1",
+      "2",
+      "section*.12"
+    ],
+    "def:Ol": [
+      "4",
+      "8",
+      "section*.61"
+    ],
+    "def:PN": [
+      "4",
+      "8",
+      "section*.57"
+    ],
+    "def:ST": [
+      "1",
+      "1",
+      "section*.6"
+    ],
+    "def:Sch": [
+      "1",
+      "2",
+      "section*.17"
+    ],
+    "def:T": [
+      "4",
+      "8",
+      "section*.62"
+    ],
+    "def:Var": [
+      "5",
+      "4",
+      "section*.34"
+    ],
+    "def:X": [
+      "5",
+      "10",
+      "section*.72"
+    ],
+    "def:Yzero": [
+      "4",
+      "8",
+      "section*.60"
+    ],
+    "def:Z": [
+      "1",
+      "1",
+      "section*.5"
+    ],
+    "def:a": [
+      "2",
+      "4",
+      "section*.28"
+    ],
+    "def:aS": [
+      "2",
+      "4",
+      "section*.27"
+    ],
+    "def:alpha": [
+      "3",
+      "6",
+      "section*.49"
+    ],
+    "def:asym": [
+      "12",
+      "10",
+      "section*.67"
+    ],
+    "def:c": [
+      "1",
+      "2",
+      "section*.10"
+    ],
+    "def:cE": [
+      "2",
+      "4",
+      "section*.32"
+    ],
+    "def:cd": [
+      "3",
+      "6",
+      "section*.50"
+    ],
+    "def:ceil": [
+      "5",
+      "11",
+      "section*.73"
+    ],
+    "def:cprime": [
+      "4",
+      "9",
+      "section*.63"
+    ],
+    "def:cr": [
+      "1",
+      "1",
+      "section*.8"
+    ],
+    "def:dg": [
+      "2",
+      "4",
+      "section*.35"
+    ],
+    "def:eps": [
+      "2",
+      "3",
+      "section*.23"
+    ],
+    "def:f": [
+      "3",
+      "5",
+      "section*.41"
+    ],
+    "def:ff": [
+      "3",
+      "6",
+      "section*.51"
+    ],
+    "def:ff2": [
+      "2",
+      "4",
+      "section*.31"
+    ],
+    "def:gam": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:gamma": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:graph": [
+      "10",
+      "7",
+      "section*.53"
+    ],
+    "def:ip": [
+      "4",
+      "4",
+      "section*.30"
+    ],
+    "def:kappa": [
+      "4",
+      "8",
+      "section*.54"
+    ],
+    "def:kn": [
+      "2",
+      "2",
+      "section*.13"
+    ],
+    "def:lambda": [
+      "3",
+      "2",
+      "section*.15"
+    ],
+    "def:largep": [
+      "1",
+      "3",
+      "section*.19"
+    ],
+    "def:mu": [
+      "4",
+      "8",
+      "section*.56"
+    ],
+    "def:muk": [
+      "4",
+      "7",
+      "section*.52"
+    ],
+    "def:norm": [
+      "1",
+      "3",
+      "section*.21"
+    ],
+    "def:nu": [
+      "2",
+      "4",
+      "section*.26"
+    ],
+    "def:oh": [
+      "2",
+      "2",
+      "section*.14"
+    ],
+    "def:phiF": [
+      "3",
+      "5",
+      "section*.45"
+    ],
+    "def:plus": [
+      "3",
+      "5",
+      "section*.43"
+    ],
+    "def:prime": [
+      "3",
+      "6",
+      "section*.48"
+    ],
+    "def:q": [
+      "1",
+      "1",
+      "section*.7"
+    ],
+    "def:qpoch": [
+      "5",
+      "9",
+      "section*.65"
+    ],
+    "def:qt": [
+      "1",
+      "2",
+      "section*.11"
+    ],
+    "def:rho": [
+      "3",
+      "5",
+      "section*.40"
+    ],
+    "def:rho2": [
+      "5",
+      "10",
+      "section*.68"
+    ],
+    "def:s": [
+      "3",
+      "2",
+      "section*.16"
+    ],
+    "def:t": [
+      "2",
+      "4",
+      "section*.33"
+    ],
+    "def:tau": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "def:theta": [
+      "15",
+      "11",
+      "section*.74"
+    ],
+    "def:thlem": [
+      "11",
+      "9",
+      "section*.66"
+    ],
+    "def:types": [
+      "4",
+      "8",
+      "section*.55"
+    ],
+    "def:u": [
+      "3",
+      "5",
+      "section*.39"
+    ],
+    "def:vh": [
+      "3",
+      "5",
+      "section*.44"
+    ],
+    "def:w": [
+      "3",
+      "5",
+      "section*.36"
+    ],
+    "def:word": [
+      "3",
+      "6",
+      "section*.47"
+    ],
+    "def:wordlem": [
+      "8",
+      "5",
+      "section*.46"
+    ],
+    "def:y": [
+      "5",
+      "10",
+      "section*.69"
+    ],
+    "sec:bounds": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:corr": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "sec:fock": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:low": [
+      "5",
+      "9",
+      "section.5"
+    ],
+    "sec:open": [
+      "6",
+      "11",
+      "section.6"
+    ]
+  },
+  "pdf": "9baf32b2f730ad88623e074d8195b33505612ff4ff0803451e03163b97ff6ab0",
+  "review": {
+    "items": {
+      "66:\\gamma_1@sec:intro": {
+        "reason": "the first of the Majorana operators gamma sub i",
+        "row": 1
+      },
+      "66:y_{2l}@sec:bounds": {
+        "reason": "the last letter of the word of letters y",
+        "row": 49
+      },
+      "70:E_0^{2l}": {
+        "reason": "an even power of the support edge",
+        "row": 68
+      },
+      "70:E_{G(\\sigma)}": {
+        "reason": "the graph weight evaluated on the crossing graph",
+        "row": 25
+      },
+      "70:H^{2l}": {
+        "reason": "an even power of the SYK Hamiltonian H",
+        "row": 3
+      },
+      "70:L^2": {
+        "reason": "the square of the integer part L",
+        "row": 76
+      },
+      "70:S_1": {
+        "reason": "the first of the random sets S attached to vertices",
+        "row": 25
+      },
+      "70:S_r": {
+        "reason": "the last of the random sets S attached to vertices",
+        "row": 25
+      },
+      "70:X^2": {
+        "reason": "the square of the scaled edge X",
+        "row": 76
+      },
+      "70:Z_{q_n}": {
+        "reason": "the chord partition function Z at parameter q sub n",
+        "row": 9
+      },
+      "70:\\Gamma_T": {
+        "reason": "the same Majorana product taken over the set T",
+        "row": 2
+      },
+      "70:\\alpha_1": {
+        "reason": "the eigenvalue on the first Johnson component",
+        "row": 52
+      },
+      "70:\\beta^2": {
+        "reason": "the square of the inverse temperature beta",
+        "row": 5
+      },
+      "70:\\beta^{2l}": {
+        "reason": "an even power of the inverse temperature beta",
+        "row": 5
+      },
+      "70:\\beta_h^2": {
+        "reason": "the square of the collective amplitude at level h",
+        "row": 46
+      },
+      "70:\\beta_{h-1}": {
+        "reason": "the collective amplitude one level lower than h",
+        "row": 46
+      },
+      "70:\\beta_{h-1}^2": {
+        "reason": "the square of the amplitude one level lower",
+        "row": 46
+      },
+      "70:\\cE^3": {
+        "reason": "the cube of the matrix of signs",
+        "row": 33
+      },
+      "70:\\cF_{h+1}": {
+        "reason": "the particle space with one more particle than h",
+        "row": 30
+      },
+      "70:\\cF_{h-1}": {
+        "reason": "the particle space with one particle fewer than h",
+        "row": 30
+      },
+      "70:\\eps": {
+        "reason": "the commutation sign written without its two indices",
+        "row": 24
+      },
+      "70:\\eps_{S_1S_i}": {
+        "reason": "the commutation sign of the first and i-th sets",
+        "row": 24
+      },
+      "70:\\eta^{|F|}": {
+        "reason": "a power of the mean centred sign eta",
+        "row": 65
+      },
+      "70:\\gamma_j": {
+        "reason": "another index of the same Majorana operators",
+        "row": 1
+      },
+      "70:\\lambda^{-2}": {
+        "reason": "a negative power of the quantity lambda",
+        "row": 17
+      },
+      "70:\\lambda^{-3/2}": {
+        "reason": "a negative power of the quantity lambda",
+        "row": 17
+      },
+      "70:\\mu^2": {
+        "reason": "the square of the ratio mu",
+        "row": 55
+      },
+      "70:\\mu_2": {
+        "reason": "the Poisson mean at set size two",
+        "row": 61
+      },
+      "70:\\mu_3": {
+        "reason": "the Poisson mean at set size three",
+        "row": 61
+      },
+      "70:\\pi^2": {
+        "reason": "the square of the circle constant pi",
+        "row": 19
+      },
+      "70:a_T": {
+        "reason": "the annihilation operator with index T instead of S",
+        "row": 28
+      },
+      "70:a_{S_1}": {
+        "reason": "the annihilation operator of the first chosen set",
+        "row": 28
+      },
+      "70:b_h^2": {
+        "reason": "the square of the creation operator norm",
+        "row": 46
+      },
+      "70:b_{h-1}": {
+        "reason": "the creation operator norm one level lower",
+        "row": 46
+      },
+      "70:b_{h-1}^2": {
+        "reason": "the squared creation norm one level lower",
+        "row": 46
+      },
+      "70:c^2": {
+        "reason": "the square of the limit constant c",
+        "row": 10
+      },
+      "70:c^3": {
+        "reason": "the cube of the limit constant c",
+        "row": 10
+      },
+      "70:d": {
+        "reason": "the letter d here is the differential of integration",
+        "row": 0
+      },
+      "70:e^2": {
+        "reason": "the square of the base of the exponential",
+        "row": 19
+      },
+      "70:e^{-2k^2/n}": {
+        "reason": "this exponential is the parameter q tilde itself",
+        "row": 14
+      },
+      "70:e^{-D^2/l}": {
+        "reason": "a Gaussian tail factor with height D and l",
+        "row": 19
+      },
+      "70:e^{-\\betaH}": {
+        "reason": "exponential function applied to minus beta times H",
+        "row": 19
+      },
+      "70:e^{-\\lambda}": {
+        "reason": "exponential of minus the quantity lambda, equal to q",
+        "row": 19
+      },
+      "70:e^{-\\pi^2/(2\\lambda)}": {
+        "reason": "an exponential factor containing pi and lambda",
+        "row": 19
+      },
+      "70:e^{-itH}": {
+        "reason": "unitary evolution operator of H at real time t",
+        "row": 34
+      },
+      "70:e^{X-D^2/L}": {
+        "reason": "an exponential error term in the lower bound",
+        "row": 19
+      },
+      "70:e^{\\betaE_0}": {
+        "reason": "exponential of beta times the support edge",
+        "row": 19
+      },
+      "70:e^{\\lambda/8}": {
+        "reason": "exponential factor in the theta function identity",
+        "row": 19
+      },
+      "70:e^{\\pi^2/s}": {
+        "reason": "exponential of pi squared over the temperature s",
+        "row": 19
+      },
+      "70:f_n": {
+        "reason": "the overlap sign function on n points",
+        "row": 43
+      },
+      "70:f_{n-2}": {
+        "reason": "the overlap sign function on n minus two points",
+        "row": 43
+      },
+      "70:j^2": {
+        "reason": "the square of the summation index j",
+        "row": 52
+      },
+      "70:k^2": {
+        "reason": "the square of the interaction order k",
+        "row": 2
+      },
+      "70:k^3": {
+        "reason": "the cube of the interaction order k",
+        "row": 2
+      },
+      "70:l^2": {
+        "reason": "the square of the half order l",
+        "row": 5
+      },
+      "70:l^3": {
+        "reason": "the cube of the half order l",
+        "row": 5
+      },
+      "70:m^{-1/2}": {
+        "reason": "a power of the number m of subsets",
+        "row": 3
+      },
+      "70:n^2": {
+        "reason": "the square of the number n of operators",
+        "row": 1
+      },
+      "70:n^{-1/2}": {
+        "reason": "a power of the number n of Majorana operators",
+        "row": 1
+      },
+      "70:n^{-2}": {
+        "reason": "a power of the number n of Majorana operators",
+        "row": 1
+      },
+      "70:n^{1/10}": {
+        "reason": "a power of the number n of Majorana operators",
+        "row": 1
+      },
+      "70:n^{1/2}": {
+        "reason": "a power of the number n of Majorana operators",
+        "row": 1
+      },
+      "70:n^{1/6}": {
+        "reason": "a power of the number n of Majorana operators",
+        "row": 1
+      },
+      "70:n^{1/8}": {
+        "reason": "a power of the number n of Majorana operators",
+        "row": 1
+      },
+      "70:n^{1/9}": {
+        "reason": "a power of the number n of Majorana operators",
+        "row": 1
+      },
+      "70:n^{9/10}": {
+        "reason": "a power of the number n of Majorana operators",
+        "row": 1
+      },
+      "70:q^2": {
+        "reason": "the square of the mean sign q",
+        "row": 7
+      },
+      "70:q^3": {
+        "reason": "the cube of the mean sign q",
+        "row": 7
+      },
+      "70:q^{\\crs\\sigma}": {
+        "reason": "power of q given by the number of crossings",
+        "row": 8
+      },
+      "70:q_\\infty^{\\crs\\sigma}": {
+        "reason": "a power of the limiting mean sign q infinity",
+        "row": 10
+      },
+      "70:q_n^3": {
+        "reason": "the cube of the mean sign q sub n",
+        "row": 7
+      },
+      "70:q_n^{\\crs\\sigma}": {
+        "reason": "a power of the mean sign q sub n",
+        "row": 7
+      },
+      "70:t^2": {
+        "reason": "a power of the real time variable t",
+        "row": 34
+      },
+      "70:t^6": {
+        "reason": "a power of the real time variable t",
+        "row": 34
+      },
+      "70:target-row-13@def:Oh": {
+        "reason": "both displayed moment formulas there carry the order symbol",
+        "row": 13
+      },
+      "70:target-row-21@def:He": {
+        "reason": "the constant C stands in the exponent of the cited estimate",
+        "row": 21
+      },
+      "70:target-row-25@def:EG": {
+        "reason": "the sets S sub a appear there as indices of the sign",
+        "row": 25
+      },
+      "70:target-row-49@def:wordlem": {
+        "reason": "the letters y appear there as the word being bounded",
+        "row": 49
+      },
+      "70:target-row-5@def:Z": {
+        "reason": "the index l is printed there as the half order in the moment",
+        "row": 5
+      },
+      "70:target-row-70@def:thlem": {
+        "reason": "the sum over the integers is displayed in that lemma",
+        "row": 70
+      },
+      "70:v_{h+1}": {
+        "reason": "the collective unit vector one level higher",
+        "row": 46
+      },
+      "70:v_{h-1}": {
+        "reason": "the collective unit vector one level lower",
+        "row": 46
+      },
+      "70:x^{2l}": {
+        "reason": "an even power of the operator x = a plus adjoint",
+        "row": 29
+      },
+      "70:y^2": {
+        "reason": "the square of the rescaled angle y",
+        "row": 73
+      },
+      "70:y_1": {
+        "reason": "the first letter of the word in a and adjoint",
+        "row": 49
+      },
+      "70:z_{h+1}": {
+        "reason": "the error vector one level higher than h",
+        "row": 50
+      }
+    },
+    "source": "da43afd2ecf2820b665fda96368ef8df5132e7fbc5a39e4a8bae9deb96121cf6"
+  },
+  "source": "da43afd2ecf2820b665fda96368ef8df5132e7fbc5a39e4a8bae9deb96121cf6",
+  "version": "1.0"
+}
