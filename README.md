@@ -8,4 +8,4 @@ In the Sachdev–Ye–Kitaev model with n Majorana fermions and interaction orde
 
 Paper: [dssyk-chord-corrections.pdf](dssyk-chord-corrections.pdf)
 
-DOI: [10.5281/zenodo.25617880](https://doi.org/10.5281/zenodo.25617880)
+DOI: [10.5281/zenodo.25628041](https://doi.org/10.5281/zenodo.25628041)
