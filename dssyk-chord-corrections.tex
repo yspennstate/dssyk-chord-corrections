@@ -1,0 +1,568 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\DisableLigatures[f]{encoding=*,family=*}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{array,booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\pdfgentounicode=1
+\pagestyle{plain}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\crs}{\operatorname{cr}}
+\newcommand{\tri}{\operatorname{tri}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\qt}{\tilde q}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+
+\begin{document}
+
+\title[Finite-size corrections in double-scaled SYK]{The first finite-size correction to the chord formulas of double-scaled SYK, and the partition function at low temperature}
+
+\author{Yitzchak Shmalo}
+\thanks{\textit{Email address:} \texttt{yspennstate@gmail.com}}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{24 December 2026}
+\subjclass[2020]{82B44, 60B20, 81Q50, 46L53}
+\keywords{Sachdev--Ye--Kitaev model, chord diagrams, $q$-Gaussian law, finite-size corrections, Schwarzian partition function}
+
+\begin{abstract}
+In the Sachdev--Ye--Kitaev model with $n$ Majorana fermions and interaction order $k$ of size $c\sqrt n$, the normalised moments of the Hamiltonian converge to sums over chord diagrams. We compute the first correction to the chord formulas taken at the finite-model parameter $q_n$, the expected sign from exchanging two interaction terms. It is of order $n^{-1/2}$, it is carried by triples of chords that cross each other, and it is seen in a single sample of the couplings. We also prove that the partition function of the finite model is asymptotic to the chord-diagram partition function at inverse temperatures $\beta=o((n/\log n)^{1/5})$, and in the range $k^2/n\to0$, $k^2/n^{9/10}\to\infty$ we obtain an explicit formula with the Schwarzian prefactor. The proofs use a representation of the moments on a twisted Fock space.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{def:gamma}Let $n$ be even, let $\gamma_1,\dots,\gamma_n$ be Majorana operators on a space of dimension $2^{n/2}$, so that $\gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}$, \leavevmode\phantomsection\label{def:gam}and let $k\le n/2$ be even. For a $k$-element set $S=\{i_1<\dots<i_k\}$ put $\Gamma_S=i^{k(k-1)/2}\gamma_{i_1}\cdots\gamma_{i_k}$, which is Hermitian and squares to one. \leavevmode\phantomsection\label{def:H}The Sachdev--Ye--Kitaev (SYK) Hamiltonian \cite{SY93,MS16} is
+\begin{equation}\label{eq:H}
+H=m^{-1/2}\sum_{|S|=k}g_S\Gamma_S,\qquad m=\binom nk,
+\end{equation}
+with independent standard Gaussian couplings $g_S$. \leavevmode\phantomsection\label{def:tau}Let $\tau=2^{-n/2}\tr$ and put
+\leavevmode\phantomsection\label{def:Z}\[
+Z_n(\beta)=\E\,\tau e^{-\beta H},\qquad m_{2l}=\E\,\tau H^{2l}.
+\]
+The odd moments vanish. \leavevmode\phantomsection\label{def:ST}Throughout, $S$ and $T$ are independent uniform $k$-subsets of $\{1,\dots,n\}$, and
+\leavevmode\phantomsection\label{def:q}\[
+q=q_n=\E(-1)^{|S\cap T|}.
+\]
+\leavevmode\phantomsection\label{def:cr}For a pairing $\sigma$ of the points $1,\dots,2l$, drawn as $l$ chords, let $\crs\sigma$ be the number of pairs of chords that cross and $\tri\sigma$ the number of triples of chords that cross pairwise. \leavevmode\phantomsection\label{def:M}The moments of the $q$-Gaussian law \cite{BKS97,Spe93,BS94} and its Laplace transform are
+\begin{equation}\label{eq:M}
+M_{2l}(q)=\sum_{\sigma}q^{\crs\sigma},\qquad Z_q(\beta)=\sum_{l\ge0}\frac{\beta^{2l}}{(2l)!}M_{2l}(q).
+\end{equation}
+\leavevmode\phantomsection\label{def:c}If $k^2/n\to c^2$ then $q_n\to q_\infty=e^{-2c^2}$ and $m_{2l}\to M_{2l}(q_\infty)$ \cite{ES14,FTW19}. This is the double-scaled limit, in which the model is solved by chord diagrams \cite{BINT19,BM24}. Susskind has proposed the double-scaled model at infinite temperature as a description of de Sitter space \cite{Sus21}, and this and related proposals \cite{LS22,Rah22,NV23} are studied with the chord formulas, that is, at $n=\infty$. We ask how far these formulas are from the model with finitely many fermions.
+
+\begin{theorem}\label{thm:correction}
+Let $k=k_n$ be even with $k^2/n\to c^2\in(0,\infty)$, \leavevmode\phantomsection\label{def:qt}and put $\qt=\qt_n=e^{-2k^2/n}$.
+\begin{enumerate}
+\item[(a)] For \leavevmode\phantomsection\label{def:Oh}each fixed $l$,
+\begin{align}
+m_{2l}&=M_{2l}(q_n)-\frac{8k^3}{n^2}\sum_\sigma\tri\sigma\,q_n^{\crs\sigma}+O(1/n)\label{eq:thm1a}\\
+&=M_{2l}(\qt)-\frac{4k^3}{n^2}\sum_\sigma(\crs\sigma+2\tri\sigma)\,\qt^{\,\crs\sigma}+O(1/n).\label{eq:thm1b}
+\end{align}
+\item[(b)] Let the couplings for all $n$ be defined on one probability space. For every $\beta\in\mathbb R$, almost surely
+\begin{align*}
+\sqrt n\,\big(\tau e^{-\beta H}-Z_{q_n}(\beta)\big)&\to-8c^3\sum_{l\ge0}\frac{\beta^{2l}}{(2l)!}\sum_\sigma\tri\sigma\,q_\infty^{\crs\sigma},\\
+\sqrt n\,\big(\tau e^{-\beta H}-Z_{\qt}(\beta)\big)&\to-4c^3\sum_{l\ge0}\frac{\beta^{2l}}{(2l)!}\sum_\sigma(\crs\sigma+2\tri\sigma)\,q_\infty^{\crs\sigma}.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+The reason for the correction is that the signs picked up at different crossings are not quite independent. When three chords cross pairwise, the three signs belong to three sets that are compared two at a time, and the mean of their product differs from the product of the means by a quantity of order $n^{-1/2}$. The inner sums run over the pairings of $2l$ points. The limits are not zero for $\beta\neq0$, so the chord formula has an error of exactly the order $n^{-1/2}$, or $1/k$, and the error is negative. In \eqref{eq:thm1a} only diagrams with three mutually crossing chords contribute. In \eqref{eq:thm1b} the parameter is the elementary expression $\qt$, and then every crossing contributes as well.
+
+\begin{theorem}\label{thm:low}
+\leavevmode\phantomsection\label{def:kn}Let $k=k_n$ be even with $k^2/n\to c^2\in(0,\infty)$, and let $\beta=\beta_n\to\infty$.
+\begin{enumerate}
+\item[(a)] If \leavevmode\phantomsection\label{def:oh}$\beta=o(n^{1/2})$ then $Z_n(\beta)\le(1+o(1))\,Z_{q_n}(\beta)$.
+\item[(b)] If $\beta=o\big((n/\log n)^{1/5}\big)$ then $Z_n(\beta)=(1+o(1))\,Z_{q_n}(\beta)$, and almost surely $\tau e^{-\beta H}=(1+o(1))\,Z_{q_n}(\beta)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:schwarzian}
+Let $k=k_n$ be even with $k^2/n\to0$ and $k^2/n^{9/10}\to\infty$. \leavevmode\phantomsection\label{def:lambda}Put $\lambda=\lambda_n=-\log q_n$, which is asymptotic to $2k^2/n$, \leavevmode\phantomsection\label{def:s}fix $s>0$ and let $\beta=s\lambda^{-3/2}$. Then almost surely
+\begin{equation}\label{eq:schw}
+\tau e^{-\beta H}=(1+o(1))\,\sqrt2\,\pi\Big(\frac{\lambda}{s}\Big)^{3/2}\exp\Big(\frac{2\beta}{\sqrt{1-q_n}}-\frac{\pi^2}{2\lambda}+\frac{\pi^2}{s}\Big),
+\end{equation}
+and the same holds for $Z_n(\beta)$.
+\end{corollary}
+\leavevmode\phantomsection\label{def:Sch}The dependence $s^{-3/2}e^{\pi^2/s}$ on the rescaled temperature has the form of the Schwarzian partition function \cite{SW17}, and \eqref{eq:schw} is a statement about the finite model, with its prefactor. That the chord formulas reduce to the Schwarzian theory at low energies as $q\to1$ was shown in \cite[\S5.1]{BINT19}.
+
+\subsection*{Earlier work}
+The convergence of the spectral density to the $q$-Gaussian law is due to Erd\H{o}s and Schr\"oder \cite{ES14}, and Feng, Tian and Wei \cite{FTW19} treated it further. At finite $n$, Garc\'\i a-Garc\'\i a and Verbaarschot studied the thermodynamics \cite{GV16} and the spectral density \cite{GV17}, and Cotler and coauthors the spectral form factor \cite{CGH17}. The low-temperature Schwarzian regime was analysed by Maldacena and Stanford \cite{MS16}, and Stanford and Witten \cite{SW17} computed the Schwarzian partition function. Chord diagrams for the double-scaled model were developed in \cite{BINT19}, with an introduction in \cite{BM24}. Lin \cite{Lin22} described the chord Hilbert space, and \leavevmode\phantomsection\label{def:largep}Mukhametzhanov \cite{Muk23} treated the large-$p$ limit from chords. \leavevmode\phantomsection\label{def:He}He \cite{He26} proved that for $n\ge256lk$ the moment $m_{2l}$ lies within a factor $e^{\pm Ck^3l^3/n^2}$ of $M_{2l}(\qt)$, and determined the free energy, the edge of the spectrum, and the leading order of $\log\tau e^{-\beta H}$ as $\beta\to\infty$. \leavevmode\phantomsection\label{def:norm}Basu, Kothari and Midha \cite{BKM26} represented the moments on the twisted Fock space used below, whose commutation relations are of the deformed type studied in \cite{BS94,Spe93}, and proved that $\E\|H\|=(1-o(1))\sqrt{2n}/k$ when $k\to\infty$ and $k=o(\sqrt n)$; see also \cite{BKNPW26}. At fixed interaction order the moments have been expanded in powers of $1/n$: after the $q$-Gaussian moment with parameter $q_n$, the next term is of order $n^{-2}$ and counts the triples of crossing chords \cite{GJV18,JV18}. In \cite[(4.5)]{JV18} the term of order $n^{-2}$ in the expansion of one diagram is $-8k^3\tri\sigma/n^2$, and the highest power of $k$ at order $n^{-3}$ is $16k^5\crs\sigma\tri\sigma/n^3$. When $k$ is of order $\sqrt n$ these two terms, and all the later ones of the form $k^{3+2j}/n^{2+j}$, have the same size. Formula \eqref{eq:thm1a} shows that they add up to $-8k^3\tri\sigma\,q_n^{\crs\sigma}/n^2$ with an error $O(1/n)$.
+
+He's estimate determines $m_{2l}$ up to a relative error $O(n^{-1/2})$ in the double-scaled range, and Theorem~\ref{thm:correction} gives the coefficient of this error. For Theorem~\ref{thm:low} and Corollary~\ref{cor:schwarzian} the comparison is made in Remark~\ref{rem:He}. In short, He's estimate, used with the upper bound of Theorem~\ref{thm:twosided}, gives Theorem~\ref{thm:low}(b) for $\beta=o(n^{1/6})$, and it gives the conclusion of Corollary~\ref{cor:schwarzian} in the slightly larger range $\lambda n^{1/9}\to\infty$.
+
+\subsection*{Plan of the paper}
+The proofs depend on each other as follows. A table of notation is at the end of the paper, p.~\pageref{sec:notation}.
+\begin{center}
+\begin{tabular}{@{}p{0.08\textwidth}p{0.42\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Section & Result & Uses\\
+\midrule
+\ref{sec:fock} & moments as sums over chords and on a Fock space; variance bound & Wick's formula, the commutation relations\\
+\ref{sec:bounds} & two-sided moment bounds, Theorem~\ref{thm:twosided} & Section~\ref{sec:fock}, the spectrum of the matrix of signs\\
+\ref{sec:corr} & first correction, Theorem~\ref{thm:correction} & Sections~\ref{sec:fock} and~\ref{sec:bounds}, a weight for each crossing graph\\
+\ref{sec:low} & low temperature, Theorem~\ref{thm:low} and Corollary~\ref{cor:schwarzian} & Sections~\ref{sec:fock} and~\ref{sec:bounds}, the $q$-Gaussian density\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Chord diagrams and the twisted Fock space}\label{sec:fock}
+
+\leavevmode\phantomsection\label{def:eps}Since $k$ is even, $\Gamma_S\Gamma_T=\eps_{ST}\Gamma_T\Gamma_S$ with $\eps_{ST}=(-1)^{|S\cap T|}$, and $\eps_{SS}=1$. \leavevmode\phantomsection\label{def:EG}For a graph $G$ on the vertices $1,\dots,r$ and independent uniform $k$-subsets $S_1,\dots,S_r$ put
+\begin{equation}\label{eq:EG}
+E_G=\E\prod_{\{a,b\}\in G}\eps_{S_aS_b}.
+\end{equation}
+\leavevmode\phantomsection\label{def:Gsigma}The \emph{crossing graph} $G(\sigma)$ of a pairing $\sigma$ has the chords as vertices, and two are joined when they cross. It has $\crs\sigma$ edges and $\tri\sigma$ triangles.
+
+\leavevmode\phantomsection\label{def:nu}Order the $k$-subsets. On $\ell^2(\N^{m})$, with basis vectors $|\nu\rangle$, $\nu=(\nu_S)$, define
+\leavevmode\phantomsection\label{def:aS}\[
+a_S^*|\nu\rangle=\Big(\prod_{T<S}\eps_{ST}^{\nu_T}\Big)\sqrt{\nu_S+1}\,|\nu+e_S\rangle,
+\]
+and let $a_S$ be the adjoint of $a_S^*$. All these operators act on finite combinations of basis vectors and have real matrix entries, and one checks directly that
+\begin{equation}\label{eq:CR}
+a_Sa_T^*-\eps_{ST}a_T^*a_S=\delta_{ST},\qquad a_Sa_T=\eps_{ST}a_Ta_S.
+\end{equation}
+\leavevmode\phantomsection\label{def:a}Let $\Omega=|0\rangle$, $a=m^{-1/2}\sum_Sa_S$ and $x=a+a^*$. \leavevmode\phantomsection\label{def:F}Let $\cF_h$ be the span of the $|\nu\rangle$ with $\sum_S\nu_S=h$, so that $a^*$ maps $\cF_h$ to $\cF_{h+1}$ and $a$ maps $\cF_{h}$ to $\cF_{h-1}$.
+
+\begin{lemma}\label{lem:wick}
+\leavevmode\phantomsection\label{def:ip}For all $n$, $k$ and $l$,
+\[
+m_{2l}=\sum_{\sigma}E_{G(\sigma)}=\langle\Omega,x^{2l}\Omega\rangle .
+\]
+\end{lemma}
+\begin{proof}
+For the first expression expand $H^{2l}$ and apply Wick's formula to the couplings: $\sigma$ pairs equal labels. In the product $\Gamma_{S_1}\cdots\Gamma_{S_{2l}}$ bring the two members of each pair next to each other. This produces the factor $\eps$ once for every crossing, and then each pair squares to one. For the second expression expand $x^{2l}$ in the same way. The leftmost factor contributes only its part $a_{S_1}$, because $\langle\Omega,a^*_{S_1}\,\cdot\,\rangle=0$. Move $a_{S_1}$ to the right with \eqref{eq:CR}; it passes $a_{S_i}+a^*_{S_i}$ with the factor $\eps_{S_1S_i}$, it annihilates $\Omega$ at the end, and on the way it leaves one term for every $j$ with $S_j=S_1$, with the factor $\prod_{1<i<j}\eps_{S_1S_i}$. Induction gives a sum over the pairings of equal labels. In the product of these factors over all pairs, two pairs that are nested or separate contribute $1$, and two pairs that cross contribute their $\eps$ once. Averaging over the labels gives the sum of the $E_{G(\sigma)}$.
+\end{proof}
+The identity $m_{2l}=\langle\Omega,x^{2l}\Omega\rangle$ is \cite[Proposition~4.7]{BKM26}.
+
+\leavevmode\phantomsection\label{def:ff2}In particular $|m_{2l}|\le(2l-1)!!$ and $m_2=1$. Since $\E[\eps_{ST}\,|\,T]=q$ for every $T$, a single edge has weight $q$ and a path of two edges has weight $q^2$. \leavevmode\phantomsection\label{def:cE}Let $\cE$ be the $m\times m$ matrix with entries $\cE_{ST}=\eps_{ST}/m$; a triangle has weight $\tr\cE^3$. Listing the pairings of four and six points gives, for all $n$,
+\begin{equation}\label{eq:small}
+m_4=2+q,\qquad m_6=5+6q+3q^2+\tr\cE^3 .
+\end{equation}
+\leavevmode\phantomsection\label{def:t}It follows that $\E\,\tau e^{-itH}$ differs from the characteristic function of the $q_n$-Gaussian law first at order $t^6$, and the difference is $-(\tr\cE^3-q^3)\,t^6/6!+O(t^8)$.
+
+\begin{proposition}\label{prop:var}
+\leavevmode\phantomsection\label{def:Var}For all $n$, $k$, $t$ and $\beta$,
+\[
+\Var\,\tau e^{-itH}\le\frac{t^2}{m},\qquad\Var\,\tau e^{-\beta H}\le\frac{\beta^2}{m}\,Z_n(2\beta).
+\]
+\end{proposition}
+\begin{proof}
+We \leavevmode\phantomsection\label{def:dg}have $\partial_{g_S}\tau e^{-\beta H}=-\beta m^{-1/2}\tau(e^{-\beta H}\Gamma_S)$. The $\Gamma_S$ with $|S|=k$ are orthonormal for the inner product $\tau(A^*B)$, because a product of two different ones is a multiple of a product of an even, positive number of the $\gamma_i$, and such a product has trace zero. By Bessel's inequality $\sum_S|\partial_{g_S}\tau e^{-\beta H}|^2\le\beta^2m^{-1}\tau e^{-2\beta H}$, and the Gaussian Poincar\'e inequality gives the second bound. For $e^{-itH}$ the same computation, applied to the real and imaginary parts, gives $t^2/m$.
+\end{proof}
+
+\section{Two-sided bounds for the moments}\label{sec:bounds}
+
+\leavevmode\phantomsection\label{def:w}For $q\ge0$ put $w_h=1+q+\dots+q^h$. \leavevmode\phantomsection\label{def:Dyck}From the three-term recursion for the $q$-Hermite polynomials \cite{ISV87}, $M_{2l}(q)$ is the sum over Dyck paths of length $2l$ of the product of $w_h$ over the steps $h\to h+1$; Touchard and Riordan \cite{Tou52,Rio75} gave an explicit formula for it. \leavevmode\phantomsection\label{def:D}We write $M^{\le D}_{2l}$ for the sum restricted to paths of height at most $D$.
+
+\leavevmode\phantomsection\label{def:u}Let $u$ be the constant unit vector in $\mathbb R^m$, so that $\cE u=qu$. \leavevmode\phantomsection\label{def:rho}Let $\rho_+\ge0$ and $\rho_-\ge0$ be the smallest numbers such that the spectrum of $\cE$ on the orthogonal complement of $u$ lies in $[-\rho_-,\rho_+]$, and let $\rho=\rho_++\rho_-$. \leavevmode\phantomsection\label{def:f}Write $f_N(a,b)=\E(-1)^{|A\cap B|}$ for independent uniform subsets $A$, $B$ of $\{1,\dots,N\}$ with $a$ and $b$ elements; then $q_n=f_n(k,k)$.
+
+\begin{theorem}\label{thm:twosided}
+Let $k$ be even, $2k\le n$ and $q=q_n\ge0$. For every $l$,
+\begin{equation}\label{eq:up}
+m_{2l}\le(1+\rho_+l)^l\,M_{2l}(q).
+\end{equation}
+\leavevmode\phantomsection\label{def:Dp}For every $D\ge1$ with $\rho D'l^2\le1/20$, where $D'=\min(D,l)$,
+\begin{equation}\label{eq:lowbd}
+m_{2l}\ge\big(1-3\rho D'l^2\big)M^{\le D}_{2l}(q)-(1+\rho_+l)^l\big(M_{2l}(q)-M^{\le D}_{2l}(q)\big).
+\end{equation}
+Moreover $\rho_\pm\le2k/n$, and $\rho_+\le4k^2/n^2$ if $f_{n-2}(k-1,k-1)\ge0$.
+\end{theorem}
+\leavevmode\phantomsection\label{def:plus}In \cite[Lemma~4.9]{BKM26} the upper bound has $\big(4/(1-(q-\rho_+)_+)\big)^{l}$ in place of $M_{2l}(q)$. When $l^2\rho_+\to0$ the right side of \eqref{eq:up} is $(1+o(1))M_{2l}(q)$; for large $l\rho_+$ the bound of \cite{BKM26} can be the smaller one. For $D\ge l$ the bound \eqref{eq:lowbd} reads $m_{2l}\ge(1-3\rho l^3)M_{2l}(q)$. A smaller $D$ gives a better factor at the cost of the paths that rise above $D$, and these are few when $D$ is much larger than $\sqrt l$.
+
+\leavevmode\phantomsection\label{def:vh}The proof uses the vectors $\psi_h=(a^*)^h\Omega$. They do not vanish, since the coefficient of $|h\,e_S\rangle$ in $\psi_h$ is $(h!)^{1/2}m^{-h/2}$. Put $v_h=\psi_h/\|\psi_h\|$ and $\beta_h=\|\psi_{h+1}\|/\|\psi_h\|$, so that $a^*v_h=\beta_hv_{h+1}$, and let $b_h$ be the norm of $a^*:\cF_h\to\cF_{h+1}$. Then $\beta_h\le b_h$ and $\beta_0=b_0=1$. The next lemma is a two-sided variant of \cite[Lemmas~4.9 and~4.10]{BKM26}.
+
+\begin{lemma}\label{lem:norms}
+If $q\ge0$ then for all $h\ge0$
+\[
+w_h(1-\rho_-h)\le\beta_h^2\le b_h^2\le w_h(1+\rho_+h).
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:phiF}Let $\phi\in\cF_h$ and let $\Phi=(a_S\phi)_S\in\mathbb R^m\otimes\cF_{h-1}$. By \eqref{eq:CR},
+\[
+\|a^*\phi\|^2=\frac1m\sum_{S,T}\langle\phi,a_Sa_T^*\phi\rangle=\|\phi\|^2+\langle\Phi,(\cE\otimes1)\Phi\rangle .
+\]
+Here $\|\Phi\|^2=h\|\phi\|^2$, because $\sum_Sa_S^*a_S$ is the number operator, and $(u^*\otimes1)\Phi=a\phi$. Splitting $\Phi$ into its part along $u$ and the rest gives
+\begin{align*}
+\|a^*\phi\|^2&\le(1+\rho_+h)\|\phi\|^2+(q-\rho_+)\|a\phi\|^2,\\
+\|a^*\phi\|^2&\ge(1-\rho_-h)\|\phi\|^2+(q+\rho_-)\|a\phi\|^2.
+\end{align*}
+Since $a:\cF_h\to\cF_{h-1}$ is the adjoint of $a^*:\cF_{h-1}\to\cF_h$, we have $\|a\phi\|\le b_{h-1}\|\phi\|$, and the first line gives $b_h^2\le1+\rho_+h+qb_{h-1}^2$. In the second take $\phi=v_h$ and note that $\|av_h\|\ge\langle v_{h-1},av_h\rangle=\beta_{h-1}$. Hence $\beta_h^2\ge1-\rho_-h+q\beta_{h-1}^2$. Both bounds of the lemma now follow by induction from $w_h=1+qw_{h-1}$.
+\end{proof}
+
+The numbers $\beta_h$ do not by themselves bound the moments from below, because the span of the $v_h$ is not invariant under $a$. We follow each word separately.
+
+\begin{lemma}\label{lem:word}
+\leavevmode\phantomsection\label{def:wordlem}Let $q\ge0$, let $y_{2l}\cdots y_1$ be a word in $a$ and $a^*$ whose path of particle numbers is a Dyck path of height at most $D'\le l$, and let $\zeta=\rho D'\le 1/(20l^2)$. Let $W$ be the product of $w_h$ over its up-steps. Then $\langle\Omega,y_{2l}\cdots y_1\Omega\rangle\ge(1-3\zeta l^2)W$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:word}For $h\ge1$ let $z_h=av_h-\beta_{h-1}v_{h-1}$. Since $\langle v_{h-1},av_h\rangle=\beta_{h-1}$, this vector is orthogonal to $v_{h-1}$, and $\|z_h\|^2\le b_{h-1}^2-\beta_{h-1}^2$. Apply the letters to $\Omega$ one at a time. After $i$ letters the vector lies in some $\cF_h$; write it as $\gamma v_h+p$ with $p$ orthogonal to $v_h$, and put $\omega=\|p\|/\gamma$ as long as $\gamma>0$. At the start $\gamma=1$ and $p=0$.
+
+\leavevmode\phantomsection\label{def:prime}If the next letter is $a^*$, the new coefficient and orthogonal part are $\gamma'$ and $p'$ with $\gamma'=\gamma\beta_h+\langle z_{h+1},p\rangle$, because $\langle v_{h+1},a^*p\rangle=\langle\beta_hv_h+z_{h+1},p\rangle$, and $\|p'\|\le b_h\|p\|$. So $\gamma'\ge\gamma\beta_h(1-\delta)$ with $\delta=\|z_{h+1}\|\omega/\beta_h$, and if $\delta<1$ then $\omega'\le(b_h/\beta_h)\,\omega/(1-\delta)$. If the next letter is $a$, then $\langle v_{h-1},ap\rangle=\beta_{h-1}\langle v_h,p\rangle=0$. So $\gamma'=\gamma\beta_{h-1}$ and $p'=\gamma z_h+ap$, whence $\omega'\le(\|z_h\|+b_{h-1}\omega)/\beta_{h-1}$.
+
+All heights that occur are at most $D'$, so $\rho_+h+\rho_-h\le\zeta\le1/20$. By Lemma~\ref{lem:norms}, $b_h/\beta_h\le e^{0.53\zeta}$, $\|z_{h+1}\|^2\le b_h^2-\beta_h^2\le w_h\zeta$ and $\|z_{h+1}\|/\beta_h\le1.03\sqrt\zeta$, and similarly for the letter $a$. We show that $\omega\le2l\sqrt\zeta$ along the whole word. While this holds, $\delta\le2.06\,\zeta l\le0.103$, so $\gamma$ stays positive. The product of at most $2l$ factors $b/\beta$ is at most $e^{1.06\zeta l}$, the product of the $(1-\delta)^{-1}$ over at most $l$ up-steps is at most $(1-2.06\,\zeta l^2)^{-1}$, and together they are at most $1.2$. There are at most $l$ additive terms, each at most $1.03\sqrt\zeta$. Hence $\omega\le1.24\,l\sqrt\zeta$, which closes the induction, and then $\delta\le1.3\,\zeta l$ at every up-step.
+
+The word ends in $\cF_0=\mathbb R\,\Omega$, so its vacuum expectation is the final $\gamma$. Every up-step $h\to h+1$ of a Dyck path can be matched with a down-step $h+1\to h$, and the two contribute at least $\beta_h(1-\delta)$ and $\beta_h$. Hence the final $\gamma$ is at least $\prod\beta_h^2\prod(1-\delta)$, the products over the up-steps. By Lemma~\ref{lem:norms} this is at least $(1-\zeta l)(1-1.3\,\zeta l^2)W\ge(1-3\zeta l^2)W$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:twosided}}]
+By Lemma~\ref{lem:wick}, $m_{2l}$ is the sum of $\langle\Omega,y_{2l}\cdots y_1\Omega\rangle$ over the words in $a$ and $a^*$, and only words whose particle numbers form a Dyck path contribute. The norms of $a^*:\cF_h\to\cF_{h+1}$ and of $a:\cF_{h+1}\to\cF_h$ are both $b_h$. So each word is at most, in absolute value, the product of $b_h^2$ over its up-steps, which by Lemma~\ref{lem:norms} is at most $(1+\rho_+l)^l$ times the product of the $w_h$. Summing gives \eqref{eq:up}. For \eqref{eq:lowbd} apply Lemma~\ref{lem:word} to the words of height at most $D$, noting that they have height at most $D'$, and bound the other words from below by minus the estimate just used.
+
+It remains to bound the spectrum. \leavevmode\phantomsection\label{def:alpha}The matrix $\cE$ commutes with the permutations of $\{1,\dots,n\}$, so it is a scalar $\alpha_j$ on the $j$-th component of the Johnson scheme, $0\le j\le k$, which has dimension $\binom nj-\binom n{j-1}$; the component $j=0$ is spanned by $u$. \leavevmode\phantomsection\label{def:cd}Take distinct points $c_1,d_1,\dots,c_j,d_j$ and the function $F(T)=\prod_{i\le j}\big(1_{c_i\in T}-1_{d_i\in T}\big)$, which lies in the $j$-th component. Evaluating $\cE F$ at a set $S_0$ that contains all the $c_i$ and none of the $d_i$, where $F(S_0)=1$, gives
+\[
+\alpha_j=(-2)^j\,\frac{\binom{n-2j}{k-j}}{\binom nk}\,f_{n-2j}(k-j,k-j).
+\]
+The quotient of binomial coefficients equals $(k)_j(n-k)_j/(n)_{2j}$, \leavevmode\phantomsection\label{def:ff}where $(x)_j$ is the falling factorial, and this is at most $(k/n)^j$. Hence $|\alpha_j|\le(2k/n)^j$. If $f_{n-2}(k-1,k-1)\ge0$ then $\alpha_1\le0$, so positive eigenvalues off $u$ occur only for $j\ge2$.
+\end{proof}
+
+\section{The first correction}\label{sec:corr}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{figures/fig_correction.pdf}
+\caption{Panels (a) and (b): $\sqrt n\,(m_{2l}-M_{2l}(q))$ for $2l=6$ and $8$, with $q=q_n$ (full lines) and $q=\qt$ (broken lines), for $k=c\sqrt n$, $c=1/2$ and $c=1$, and $n$ from $144$ to $36864$. The dotted lines are the limits given by Theorem~\ref{thm:correction}. Panels (c) and (d): $n$ times the remainder left after subtracting the second term of \eqref{eq:thm1a} or \eqref{eq:thm1b}. The moments are computed from Lemma~\ref{lem:wick} by summing exactly over the overlaps of up to four sets.}
+\label{fig:correction}
+\end{figure}
+
+\begin{lemma}\label{lem:q}
+If $k$ and $n$ vary with $k^2/n$ bounded, then, for $k$ of either parity,
+\[
+f_n(k,k)=e^{-2k^2/n}\Big(1-\frac{4k^3}{n^2}\Big)+O(1/n).
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:muk}Put $\mu=k^2/n$. Since $\E\binom{|S\cap T|}j=\binom kj(k)_j/(n)_j$ and $(-1)^x=(1-2)^x$,
+\[
+f_n(k,k)=\sum_{j=0}^k\frac{(-2)^j(k)_j^2}{(n)_j\,j!}=\sum_{j=0}^k\frac{(-2\mu)^j}{j!}\,r_j,\qquad r_j=\prod_{i<j}\frac{(1-i/k)^2}{1-i/n}.
+\]
+Here $0\le r_j\le1$, $r_0=r_1=1$, and $r_j=1-j(j-1)/k+O(j^4/k^2+j^2/n)$ uniformly in $j\le k$, and the error term vanishes for $j\le1$. Insert this into the sum. Because $\mu^2/k^2=\mu/n$, the error terms contribute $O(1/n)$, and $\sum_j(-2\mu)^jj(j-1)/j!=4\mu^2e^{-2\mu}$. The terms with $j>k$ of the exponential series are negligible.
+\end{proof}
+
+The next lemma computes the weight of an arbitrary crossing graph. Figure~\ref{fig:correction} shows the resulting approach to the limits of Theorem~\ref{thm:correction} for the sixth and eighth moments, and Figure~\ref{fig:spectrum} shows the spectrum of one sample at small size.
+
+\begin{lemma}\label{lem:graph}
+\leavevmode\phantomsection\label{def:graph}Let $k$ be even with $k^2/n\to c^2>0$, and let $G$ be a graph on $r$ vertices with $e(G)$ edges and $t(G)$ triangles. Then
+\[
+E_G=q^{e(G)}+t(G)\,q^{e(G)-3}\big(\tr\cE^3-q^3\big)+O_r(1/n).
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:kappa}Put $\kappa(S,T)=\eps_{ST}-q$. Expanding the product in \eqref{eq:EG} gives a sum over sets $F$ of edges, $E_G=\sum_{F\subset G}q^{e(G)-|F|}\,\E\prod_F\kappa$. Since $\E[\kappa(S,T)\,|\,T]=0$, a term vanishes if some vertex lies on exactly one edge of $F$. The remaining nonempty sets $F$ are triangles or have at least four edges. For a triangle the term is $\tr\cE^3-q^3$. So it is enough to show that $\E\prod_F\kappa=O(1/n)$ when every vertex of $F$ has degree at least two and $|F|\ge4$.
+
+\leavevmode\phantomsection\label{def:types}For $x\in\{1,\dots,n\}$ let $W(x)=\{a:x\in S_a\}$, and for $|W|\ge2$ let $N_W$ be the number of $x$ with $W(x)=W$. Write $N=(N_W)$, $|N|=\sum N_W$, $N_*=\sum(|W|-1)N_W$ and $d_a=\sum_{W\ni a}N_W$. The overlap of $S_a$ and $S_b$ is $Y_{ab}=\sum_{W\supseteq\{a,b\}}N_W$, so $\prod_F\kappa=\prod_{\{a,b\}\in F}\phi(Y_{ab})$ with $\phi(y)=(-1)^y-q$; call this function $\Phi(N)$. Counting the choices of $(S_1,\dots,S_r)$ with given $N$ shows that
+\[
+P(N)=\Big(\prod_W\frac1{N_W!}\Big)\Big(\prod_a\frac{k!}{(k-d_a)!}\Big)\frac{n!}{(n-rk+N_*)!}\Big(\frac{(n-k)!}{n!}\Big)^r .
+\]
+\leavevmode\phantomsection\label{def:mu}Let $\mu_s=k^s/n^{s-1}$ and let $Q$ be the law of independent Poisson variables $N_W$ with means $\mu_{|W|}$. \leavevmode\phantomsection\label{def:PN}Then $P(N)=C\,Q(N)R(N)$ with a constant $C$ and
+\[
+R(N)=\prod_a\frac{(k)_{d_a}}{k^{d_a}}\ \prod_{i=1}^{N_*}\frac{n}{n-rk+i}.
+\]
+\leavevmode\phantomsection\label{def:Delta}We have $R(N)\le e^{2rkN_*/n}$, and for $|N|\le n^{1/8}$
+\[
+R(N)=1+\Delta(N)+O\big((1+|N|)^4/n\big),\qquad\Delta=-\sum_a\frac{d_a(d_a-1)}{2k}+\frac{rk}{n}N_* .
+\]
+Under $Q$ the variable $|N|$ has exponential moments, bounded uniformly in $n$, so the event $|N|>n^{1/8}$ is negligible, and $\Delta=O((1+|N|)^2n^{-1/2})$. \leavevmode\phantomsection\label{def:EPQ}It follows that
+\[
+\E_P\Phi=\E_Q\Phi+\E_Q\big[(\Phi-\E_Q\Phi)\Delta\big]+O(1/n).
+\]
+\leavevmode\phantomsection\label{def:Yzero}Let $Y^0$ consist of the variables $N_W$ with $|W|=2$. Under $Q$ they are independent Poisson variables of mean $\mu_2=k^2/n$. A given triple $W$ has $N_W=1$ with probability $\mu_3+O(1/n)$, the triple counts add up to two or more with probability $O(1/n)$, and $N_W>0$ for some $|W|\ge4$ also has probability $O(1/n)$. Writing $1_W$ for the vector that adds one to the three pairs inside a triple $W$, and $\Delta_2$ for $\Delta$ computed from $Y^0$ alone, we get
+\begin{align*}
+\E_P\Phi={}&\E\,\Phi(Y^0)+\mu_3\sum_{|W|=3}\E\big[\Phi(Y^0+1_W)-\Phi(Y^0)\big]\\
+&+\E\big[(\Phi(Y^0)-\E\Phi(Y^0))\,\Delta_2\big]+O(1/n),
+\end{align*}
+where now $\Phi(Y)=\prod_{f\in F}\phi(Y_f)$. Let $\eta=\E\,\phi(Y^0_f)$. Since $\E(-1)^{X}=e^{-2\mu_2}$ for a Poisson variable $X$ of mean $\mu_2$, Lemma~\ref{lem:q} gives $\eta=e^{-2k^2/n}-q=O(n^{-1/2})$. By independence the first term is $\eta^{|F|}$. In each summand of the second term, the three pairs inside $W$ do not exhaust $F$, so a factor $\eta$ splits off; since $\mu_3=O(n^{-1/2})$, the second term is $O(1/n)$. Finally $\Delta_2$ is a sum of terms of size $O(n^{-1/2})$ each of which involves at most two pairs, so in $\E[\Phi\,\Delta_2]$ a factor $\eta$ splits off again, and $\E\,\Phi(Y^0)=\eta^{|F|}$. Hence $\E_P\Phi=O(1/n)$.
+\end{proof}
+
+\begin{figure}[t]
+\includegraphics[width=0.78\textwidth]{figures/fig_spectrum.pdf}
+\caption{The $4096$ eigenvalues of one sample of $H$ with $n=24$ and $k=4$, together with the $q$-Gaussian densities with $q=q_n=0.127$ and $q=\qt=0.264$. This is an illustration at small size, where $\qt$ is visibly the worse parameter; it is not a test of Theorem~\ref{thm:correction}.}
+\label{fig:spectrum}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:correction}}]
+(a) \leavevmode\phantomsection\label{def:Ol}By Lemmas~\ref{lem:wick} and~\ref{lem:graph}, $m_{2l}=M_{2l}(q_n)+(\tr\cE^3-q_n^3)\,T_l(q_n)+O_l(1/n)$, \leavevmode\phantomsection\label{def:T}where $T_l(q)=\sum_\sigma\tri\sigma\,q^{\crs\sigma-3}$ is a polynomial. In the notation of Section~\ref{sec:bounds}, $\alpha_0=q$ and
+\[
+\tr\cE^3-q^3=\sum_{j=1}^k\Big(\binom nj-\binom n{j-1}\Big)\alpha_j^3 .
+\]
+The term $j=1$ equals $(n-1)\alpha_1^3$ with $\alpha_1=-2\frac{k(n-k)}{n(n-1)}f_{n-2}(k-1,k-1)$. By Lemma~\ref{lem:q}, $f_{n-2}(k-1,k-1)=q_n+O(n^{-1/2})$. So this term is $-8q_n^3k^3/n^2+O(1/n)$. By $|\alpha_j|\le(2k/n)^j$ the remaining terms are at most $\sum_{j\ge2}(8k^3/n^2)^j/j!=O(1/n)$. This proves \eqref{eq:thm1a}. By Lemma~\ref{lem:q}, $q_n=\qt(1-4k^3/n^2)+O(1/n)$, and \eqref{eq:thm1b} follows.
+
+(b) We have $q_n\to q_\infty>0$, $\rho_+=O(1/n)$ and $\rho=O(n^{-1/2})$. By Theorem~\ref{thm:twosided} with $D=l$ \leavevmode\phantomsection\label{def:cprime}there are constants $C$ and $c'>0$ with $|m_{2l}-M_{2l}(q_n)|\le Cl^3n^{-1/2}M_{2l}(q_n)$ for $l\le c'n^{1/6}$. The terms with $l>c'n^{1/6}$ contribute $o(n^{-1/2})$ to $Z_n-Z_{q_n}$, because $m_{2l}$ and $M_{2l}(q_n)$ are at most $(2l-1)!!$. Dominated convergence and (a) give the limit of $\sqrt n\,(Z_n(\beta)-Z_{q_n}(\beta))$. Next, $Z_n(2\beta)\le e^{2\beta^2}$ and $m\ge2^k$, so by Proposition~\ref{prop:var} and the Borel--Cantelli lemma $\sqrt n\,(\tau e^{-\beta H}-Z_n(\beta))\to0$ almost surely. This gives the first limit. The second follows because $\sqrt n\,(M_{2l}(\qt)-M_{2l}(q_n))\to4c^3\sum_\sigma\crs\sigma\,q_\infty^{\crs\sigma}$, with a bound summable against $\beta^{2l}/(2l)!$.
+\end{proof}
+
+\section{Low temperature}\label{sec:low}
+
+\leavevmode\phantomsection\label{def:E0}For $0<q<1$ the $q$-Gaussian law lives on $[-E_0,E_0]$, $E_0=2/\sqrt{1-q}$, and if $x=E_0\cos\theta$ then $\theta\in[0,\pi]$ \leavevmode\phantomsection\label{def:qpoch}has the density $(q;q)_\infty\,|(e^{2i\theta};q)_\infty|^2/(2\pi)$ \cite{BKS97,ISV87}. In particular $M_{2l}(q)\le E_0^{2l}$ and $Z_q(\beta)\le e^{\beta E_0}$.
+
+\begin{lemma}\label{lem:theta}
+\leavevmode\phantomsection\label{def:thlem}Let $0<q=e^{-\lambda}<1$. Then
+\[
+(q;q)_\infty\big|(e^{2i\theta};q)_\infty\big|^2=2\sin\theta\,\sqrt{\frac{2\pi}{\lambda}}\,e^{\lambda/8}\sum_{r\in\Z}(-1)^{r+1}e^{-(2\theta-(2r-1)\pi)^2/(2\lambda)} .
+\]
+\end{lemma}
+\begin{proof}
+Jacobi's triple product gives $(q;q)_\infty|(e^{2i\theta};q)_\infty|^2=(1-e^{-2i\theta})\sum_{j\in\Z}(-1)^jq^{j(j-1)/2}e^{2ij\theta}$. The right side is $2i\sin\theta\,e^{\lambda/8}\sum_j(-1)^je^{-\lambda(j-1/2)^2/2+2i\theta(j-1/2)}$. Poisson summation turns this into the formula stated.
+\end{proof}
+
+\begin{lemma}\label{lem:asym}
+\leavevmode\phantomsection\label{def:asym}Let $\lambda\to0$, $q=e^{-\lambda}$ and $\beta=s\lambda^{-3/2}$. Then, uniformly for $s$ in compact subsets of $(0,\infty)$,
+\[
+Z_q(\beta)\sim\sqrt2\,\pi\Big(\frac\lambda s\Big)^{3/2}\exp\Big(\beta E_0-\frac{\pi^2}{2\lambda}+\frac{\pi^2}{s}\Big).
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:rho2}The law is symmetric, so $Z_q(\beta)=\int_0^\pi e^{\beta E_0\cos\theta}\,\varrho(\theta)\,d\theta$ with $\varrho$ the density. For $0\le\theta\le\pi/2$ the terms $r=0,1$ of Lemma~\ref{lem:theta} add up to $2e^{-\pi^2/(2\lambda)}e^{-2\theta^2/\lambda}\sinh(2\pi\theta/\lambda)$, and pairing $r$ with $1-r$ shows that the whole sum is this times $1+O(e^{-2\pi^2/\lambda})$, uniformly. \leavevmode\phantomsection\label{def:y}Put $\theta=\lambda y$. Then
+\[
+\varrho(\theta)\,d\theta=2\sqrt{2/\pi}\,\lambda^{3/2}e^{-\pi^2/(2\lambda)}\,y\sinh(2\pi y)\,\frac{\sin\lambda y}{\lambda y}\,e^{-2\lambda y^2}(1+o(1))\,dy,
+\]
+and $\beta E_0(1-\cos\lambda y)\to sy^2$. Since $1-\cos\theta\ge2\theta^2/\pi^2$ and $E_0\ge2\lambda^{-1/2}$, we have $\beta E_0(1-\cos\lambda y)\ge4sy^2/\pi^2$, which allows dominated convergence. Finally $\int_0^\infty y\sinh(2\pi y)e^{-sy^2}dy=\pi^{3/2}e^{\pi^2/s}/(2s^{3/2})$. The part $\theta>\pi/2$ contributes at most $1$, which is negligible.
+\end{proof}
+
+\begin{figure}[t]
+\includegraphics[width=0.66\textwidth]{figures/fig_schwarzian.pdf}
+\caption{The ratio of $Z_q(s\lambda^{-3/2})$ to the right side of the formula of Lemma~\ref{lem:asym}, computed from the density of the $q$-Gaussian law. The figure illustrates the lemma, not the finite model.}
+\label{fig:schw}
+\end{figure}
+
+Figure~\ref{fig:schw} shows the ratio of the two sides of Lemma~\ref{lem:asym}. For $q$ in a compact subset of $(0,1)$ we also need a lower bound. \leavevmode\phantomsection\label{def:Cz}Since $|(e^{2i\theta};q)_\infty|\ge2\sin\theta\,(q;q)_\infty$, the density of $\theta$ is at least a constant times $\sin^2\theta$, and integrating over $0\le\theta\le\beta^{-1/2}$ gives
+\begin{equation}\label{eq:Zlow}
+Z_q(\beta)\ge C^{-1}\beta^{-3/2}e^{\beta E_0}\qquad(\beta\ge1).
+\end{equation}
+
+\begin{lemma}\label{lem:height}
+\leavevmode\phantomsection\label{def:Lh}For $0\le q<1$ and $D,l\ge1$, $M_{2l}(q)-M^{\le D}_{2l}(q)\le E_0^{2l}e^{-D^2/l}$. Consequently, for every $L$,
+\[
+\sum_{l\le L}\frac{\beta^{2l}}{(2l)!}\big(M_{2l}-M^{\le D}_{2l}\big)\le e^{|\beta|E_0-D^2/L}.
+\]
+\end{lemma}
+\begin{proof}
+Each $w_h$ is at most $1/(1-q)=E_0^2/4$. The number of paths of $2l$ steps $\pm1$ from $0$ to $0$ that reach the level $D$ is $\binom{2l}{l+D}$ by reflection, and $4^{-l}\binom{2l}{l+D}\le e^{-D^2/l}$ by Hoeffding's inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:low}} and Corollary~\textup{\ref{cor:schwarzian}}]
+Write \leavevmode\phantomsection\label{def:X}$q=q_n$, $X=\beta E_0$ and $L=\lfloor X\rfloor$. In both statements $X\to\infty$ and, for large $n$, $q>0$ and $f_{n-2}(k-1,k-1)\ge0$, so that $\rho_+\le4k^2/n^2$ and $\rho\le4k/n$ by Theorem~\ref{thm:twosided}.
+
+\emph{Upper bound.} Here $\rho_+X^2\to0$: under the hypothesis of Theorem~\ref{thm:low}(a) this is clear, and in Corollary~\ref{cor:schwarzian} $X$ is of order $\lambda^{-2}$ and $\rho_+$ of order at most $\lambda/n$. For $l\le3X$ we get $m_{2l}\le(1+o(1))M_{2l}$ from \eqref{eq:up}. For $l>3X$, the bounds $M_{2l}\le E_0^{2l}$ and $(2l)!\ge(2l/e)^{2l}$ give
+\[
+\frac{\beta^{2l}}{(2l)!}m_{2l}\le\Big(\frac{e^2X^2}{4l^2}+\frac{e^2X^2\rho_+}{4l}\Big)^l<4^{-l}
+\]
+for large $n$. Hence $Z_n(\beta)\le(1+o(1))Z_q(\beta)+1$, and $Z_q(\beta)\to\infty$ by \eqref{eq:Zlow} or by Lemma~\ref{lem:asym}.
+
+\emph{Lower bound.} Since $m_{2l}=\E\,\tau H^{2l}\ge0$, the terms of $Z_n(\beta)$ with $l>L$ may be dropped. Choose $D$ with $\rho DL^2\to0$. Since also $\rho_+L^2\to0$, the bound \eqref{eq:lowbd} gives, for $l\le L$,
+\[
+m_{2l}\ge(1-o(1))M_{2l}-(2+o(1))\big(M_{2l}-M^{\le D}_{2l}\big).
+\]
+The terms of $Z_q(\beta)$ with $l>L$ add up to at most $e^{(2-2\log2)X}$, which is $o(Z_q(\beta))$. So by Lemma~\ref{lem:height}
+\begin{equation}\label{eq:lower}
+Z_n(\beta)\ge(1-o(1))\,Z_q(\beta)-(2+o(1))\,e^{X-D^2/L},
+\end{equation}
+and it remains to choose $D$ such that also $e^{X-D^2/L}=o(Z_q(\beta))$.
+
+\leavevmode\phantomsection\label{def:ceil}In Theorem~\ref{thm:low}(b) take $D=\lceil(2L\log L)^{1/2}\rceil$. Then $e^{X-D^2/L}\le e^XL^{-2}$, which is $o(Z_q)$ by \eqref{eq:Zlow}, and $\rho DL^2=O\big(n^{-1/2}\beta^{5/2}(\log\beta)^{1/2}\big)\to0$. In Corollary~\ref{cor:schwarzian} take $D=\lceil2\pi s^{1/2}\lambda^{-3/2}\rceil$. Then $L=(2+o(1))s\lambda^{-2}$ and $D^2/L\ge(2-o(1))\pi^2/\lambda$, so $e^{X-D^2/L}=o(Z_q)$ by Lemma~\ref{lem:asym}, and $\rho DL^2=O(n^{-1/2}\lambda^{-5})\to0$ since $\lambda n^{1/10}\to\infty$.
+
+\emph{Almost sure statements.} By Proposition~\ref{prop:var},
+\[
+\Var\Big(\frac{\tau e^{-\beta H}}{Z_n(\beta)}\Big)\le\frac{\beta^2Z_n(2\beta)}{m\,Z_n(\beta)^2},
+\]
+and the bounds for $Z_n$ apply at $\beta$ and at $2\beta$. In Theorem~\ref{thm:low}(b) this is $O(\beta^5/m)$ by \eqref{eq:Zlow} and $Z_q(2\beta)\le e^{2X}$. In Corollary~\ref{cor:schwarzian} it is $O\big(\beta^2\lambda^{-3/2}e^{\pi^2/(2\lambda)}/m\big)$ by Lemma~\ref{lem:asym}, where $1/\lambda=o(n^{1/10})$ and $\log m\ge k\log2\ge n^{0.44}$ for large $n$. In both cases the bounds are summable, and the Borel--Cantelli lemma applies. Lemma~\ref{lem:asym} now gives \eqref{eq:schw}.
+\end{proof}
+
+\begin{remark}\label{rem:He}
+One may use \cite[Lemma~4.1]{He26} in place of \eqref{eq:lowbd} for $l\le L$ and keep the upper bound as above. It gives $m_{2l}\ge e^{-Ck^3l^3/n^2}M_{2l}(\qt)$ for $n\ge256lk$. In the settings of Theorem~\ref{thm:low} and Corollary~\ref{cor:schwarzian} one has $k^3/n\to\infty$, so $\qt\ge q_n$ for large $n$ by Lemma~\ref{lem:q}, and therefore $M_{2l}(\qt)\ge M_{2l}(q_n)$. The loss at $l\le L$ tends to zero when $\beta=o(n^{1/6})$ in the setting of Theorem~\ref{thm:low}, and when $\lambda n^{1/9}\to\infty$ in the setting of Corollary~\ref{cor:schwarzian}, and then \eqref{eq:lower} holds without its last term. So He's estimate gives a longer range in Corollary~\ref{cor:schwarzian}, and Theorem~\ref{thm:twosided} a longer range in Theorem~\ref{thm:low}(b).
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{question}
+\leavevmode\phantomsection\label{def:theta}What is the supremum of the exponents $\theta$ such that $Z_n(\beta)\sim Z_{q_n}(\beta)$ whenever $\beta=o(n^{\theta})$ and $k^2/n\to c^2>0$? Theorems~\ref{thm:low} and~\ref{thm:twosided} show that it is at least $1/5$, and the upper bound alone holds up to $n^{1/2}$. The lower bound stops because Lemma~\ref{lem:word} follows one word at a time and loses $\rho D l^2$, where $\rho$ is of order $k/n$ on account of the negative eigenvalue on the first Johnson component. A related problem is to find the size, as $\beta\to\infty$, of the coefficient $\sum_l\beta^{2l}(2l)!^{-1}\sum_\sigma\tri\sigma\,q^{\crs\sigma}$ in Theorem~\ref{thm:correction} compared with $Z_q(\beta)$.
+\end{question}
+
+\begin{question}
+Does \eqref{eq:schw} hold for every sequence $k_n\to\infty$ with $k_n^2/n\to0$? The proof of Corollary~\ref{cor:schwarzian} needs $\rho DL^2\to0$, which is $k^2/n^{9/10}\to\infty$, and by Remark~\ref{rem:He} He's estimate gives the formula when $k^2/n^{8/9}\to\infty$. For smaller $k$ new moment bounds are needed, and for very small $k$ the number $\binom nk$ of couplings may be too small for the variance bound. For fixed $k$ the edge of the spectrum is different \cite{He26}.
+\end{question}
+
+\begin{question}
+Compute the term of order $1/n$ in \eqref{eq:thm1a}. The proof of Lemma~\ref{lem:graph} only shows that every set of at least four edges contributes $O(1/n)$, and it does not identify which of them contribute exactly that. At fixed interaction order the next terms of the expansion involve configurations of four chords \cite{JV18}.
+\end{question}
+
+\begin{question}
+The de Sitter proposals also use correlators of further operators, built from a second set of couplings. Find the first correction to their chord formulas. The proofs do not carry over as they stand, because Lemmas~\ref{lem:norms} and~\ref{lem:graph} use that all chords carry the same matrix of signs, and with two families of sets there are three such matrices.
+\end{question}
+
+\section*{Data and code availability}
+No data were used. The programs that produced the figures and the numerical checks are in the folder \texttt{anc} that accompanies the source of this paper: \texttt{weights.py}, \texttt{fig\_correction.py}, \texttt{fig\_spectrum.py}, \texttt{fig\_schwarzian.py} and \texttt{fock\_check.py}. The checks use floating-point arithmetic and test small and moderate sizes only. They compare the bounds of Lemma~\ref{lem:norms} and the identity of Lemma~\ref{lem:wick} with exact matrices on the Fock space for $(n,k)=(8,2)$, $(8,4)$, $(10,4)$ and $(12,2)$, follow the correction of Theorem~\ref{thm:correction} for moments up to the eighth and $n\le36864$, and evaluate Lemma~\ref{lem:asym} at sample values of $\lambda$ and $s$. No proof rests on a computation. The programs, the source files and the compiled paper are at
+\url{https://github.com/yspennstate/dssyk-chord-corrections}. The research methodology is documented at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+The author acknowledges the Math Brain~\cite{MathBrain,MathBrainPaper} and Brain Framework~\cite{BrainFramework}
+research infrastructure used during this study.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving problems. Claude agents (Claude Sonnet 5.6, Anthropic) formulated the statements, found the proofs, wrote the programs, produced the figures, searched the literature and prepared the manuscript in separate roles. A further Claude agent (Claude Sonnet 5.6) acted as referee: it checked the proofs, tested the main numerical identities with separate programs, compared the main cited statements with their sources and edited the text. No proof assistant was used, and no independent check by a person is claimed.
+
+The representation of the moments on a twisted Fock space and the recursions behind Lemma~\ref{lem:norms} are due to Basu, Kothari and Midha~\cite{BKM26}. The identity of Lemma~\ref{lem:wick} for Gaussian couplings and the weights of chord diagrams are those of \cite{ES14,BINT19}. The path expansion of the chord moments, Jacobi's triple product and Poisson summation are classical. The author chose the subject and directed the work. The author takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+\clearpage
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0pt}
+\enlargethispage{3\baselineskip}
+\bibitem{BKNPW26} A.~S. Bandeira, D.~Kunisky, P.~Nizi\'c-Nikolac, L.~Pesenti and R.~Wang, \emph{Matrix concentration and equivalent operators on Fock spaces}, preprint, 2026, \arxiv{2610.01982}.
+\bibitem{BKM26} A.~Basu, P.~K. Kothari and S.~Midha, \emph{Sharp bounds on ground state energy of the SYK model}, preprint, 2026, \arxiv{2607.27185}.
+\bibitem{BINT19} M.~Berkooz, M.~Isachenkov, V.~Narovlansky and G.~Torrents, \emph{Towards a full solution of the large $N$ double-scaled SYK model}, JHEP \textbf{03} (2019), 079, \doi{10.1007/JHEP03(2019)079}; \arxiv{1811.02584}.
+\bibitem{BM24} M.~Berkooz and O.~Mamroud, \emph{A cordial introduction to double scaled SYK}, preprint, 2024, \arxiv{2407.09396}.
+\bibitem{BKS97} M.~Bo\.zejko, B.~K\"ummerer and R.~Speicher, \emph{$q$-Gaussian processes: non-commutative and classical aspects}, Comm. Math. Phys. \textbf{185} (1997), 129--154, \doi{10.1007/s002200050084}.
+\bibitem{BS94} M.~Bo\.zejko and R.~Speicher, \emph{Completely positive maps on Coxeter groups, deformed commutation relations, and operator spaces}, Math. Ann. \textbf{300} (1994), 97--120, \doi{10.1007/BF01450478}.
+\bibitem{CGH17} J.~S. Cotler, G.~Gur-Ari, M.~Hanada, J.~Polchinski, P.~Saad, S.~H. Shenker, D.~Stanford, A.~Streicher and M.~Tezuka, \emph{Black holes and random matrices}, JHEP \textbf{05} (2017), 118, \doi{10.1007/JHEP05(2017)118}.
+\bibitem{ES14} L.~Erd\H{o}s and D.~Schr\"oder, \emph{Phase transition in the density of states of quantum spin glasses}, Math. Phys. Anal. Geom. \textbf{17} (2014), 441--464, \doi{10.1007/s11040-014-9164-3}; \arxiv{1407.1552}.
+\bibitem{FTW19} R.~Feng, G.~Tian and D.~Wei, \emph{Spectrum of SYK model}, Peking Math. J. \textbf{2} (2019), 41--70, \doi{10.1007/s42543-018-0007-1}; \arxiv{1801.10073}.
+\bibitem{GJV18} A.~M. Garc\'\i a-Garc\'\i a, Y.~Jia and J.~J.~M. Verbaarschot, \emph{Exact moments of the Sachdev--Ye--Kitaev model up to order $1/N^2$}, JHEP \textbf{04} (2018), 146, \doi{10.1007/JHEP04(2018)146}; \arxiv{1801.02696}.
+\bibitem{GV16} A.~M. Garc\'\i a-Garc\'\i a and J.~J.~M. Verbaarschot, \emph{Spectral and thermodynamic properties of the Sachdev--Ye--Kitaev model}, Phys. Rev. D \textbf{94} (2016), 126010, \doi{10.1103/PhysRevD.94.126010}; \arxiv{1610.03816}.
+\bibitem{GV17} A.~M. Garc\'\i a-Garc\'\i a and J.~J.~M. Verbaarschot, \emph{Analytical spectral density of the Sachdev--Ye--Kitaev model at finite $N$}, Phys. Rev. D \textbf{96} (2017), 066012, \doi{10.1103/PhysRevD.96.066012}; \arxiv{1701.06593}.
+\bibitem{He26} Y.~He, \emph{Free energy and spectral edge of the SYK model}, preprint, 2026, \arxiv{2607.18998}.
+\bibitem{ISV87} M.~E.~H. Ismail, D.~Stanton and G.~Viennot, \emph{The combinatorics of $q$-Hermite polynomials and the Askey--Wilson integral}, European J. Combin. \textbf{8} (1987), 379--392, \doi{10.1016/S0195-6698(87)80046-X}.
+\bibitem{JV18} Y.~Jia and J.~J.~M. Verbaarschot, \emph{Large $N$ expansion of the moments and free energy of Sachdev--Ye--Kitaev model, and the enumeration of intersection graphs}, JHEP \textbf{11} (2018), 031, \doi{10.1007/JHEP11(2018)031}; \arxiv{1806.03271}.
+\bibitem{Lin22} H.~W. Lin, \emph{The bulk Hilbert space of double scaled SYK}, JHEP \textbf{11} (2022), 060, \doi{10.1007/JHEP11(2022)060}; \arxiv{2208.07032}.
+\bibitem{LS22} H.~Lin and L.~Susskind, \emph{Infinite temperature's not so hot}, preprint, 2022, \arxiv{2206.01083}.
+\bibitem{MS16} J.~Maldacena and D.~Stanford, \emph{Remarks on the Sachdev--Ye--Kitaev model}, Phys. Rev. D \textbf{94} (2016), 106002, \doi{10.1103/PhysRevD.94.106002}; \arxiv{1604.07818}.
+\bibitem{Muk23} B.~Mukhametzhanov, \emph{Large $p$ SYK from chord diagrams}, preprint, 2023, \arxiv{2303.03474}.
+\bibitem{NV23} V.~Narovlansky and H.~Verlinde, \emph{Double-scaled SYK and de Sitter holography}, preprint, 2023, \arxiv{2310.16994}.
+\bibitem{Rah22} A.~A. Rahman, \emph{dS JT gravity and double-scaled SYK}, preprint, 2022, \arxiv{2209.09997}.
+\bibitem{Rio75} J.~Riordan, \emph{The distribution of crossings of chords joining pairs of $2n$ points on a circle}, Math. Comp. \textbf{29} (1975), 215--222, \doi{10.1090/S0025-5718-1975-0366686-9}.
+\bibitem{SY93} S.~Sachdev and J.~Ye, \emph{Gapless spin-fluid ground state in a random quantum Heisenberg magnet}, Phys. Rev. Lett. \textbf{70} (1993), 3339--3342, \doi{10.1103/PhysRevLett.70.3339}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, public software repository, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \doi{10.5281/zenodo.24156239}.
+\bibitem{Spe93} R.~Speicher, \emph{Generalized statistics of macroscopic fields}, Lett. Math. Phys. \textbf{27} (1993), 97--104, \doi{10.1007/BF00750677}.
+\bibitem{SW17} D.~Stanford and E.~Witten, \emph{Fermionic localization of the Schwarzian theory}, JHEP \textbf{10} (2017), 008, \doi{10.1007/JHEP10(2017)008}; \arxiv{1703.04612}.
+\bibitem{Sus21} L.~Susskind, \emph{Entanglement and chaos in de Sitter holography: an SYK example}, preprint, 2021, \arxiv{2109.14104}.
+\bibitem{Tou52} J.~Touchard, \emph{Sur un probl\`eme de configurations et sur les fractions continues}, Canad. J. Math. \textbf{4} (1952), 2--25, \doi{10.4153/CJM-1952-001-8}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\LTpre}{4pt}
+\small
+\begin{longtable}{@{}p{0.27\textwidth}p{0.45\textwidth}p{0.08\textwidth}p{0.09\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$n$, $\gamma_i$, $\delta_{ij}$ & even number of Majorana operators, the operators, Kronecker delta & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:gamma]{p.~\pageref*{def:gamma}}}\\
+$k$, $\Gamma_S$, $i$, $i_1,\dots,i_k$ & even interaction order, Majorana product over the set $S$, imaginary unit, elements of $S$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:gam]{p.~\pageref*{def:gam}}}\\
+$H$, $m$, $g_S$ & SYK Hamiltonian, number $\binom nk$ of subsets, Gaussian couplings & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:H]{p.~\pageref*{def:H}}}\\
+$\tau$, $\tr$ & normalised trace, trace & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:tau]{p.~\pageref*{def:tau}}}\\
+$Z_n(\beta)$, $m_{2l}$, $\E$, $l$, $\beta$ & mean partition function, mean moment, expectation, half the order of the moment, inverse temperature & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Z]{p.~\pageref*{def:Z}}}\\
+$S$, $T$, $|S|$ & independent uniform $k$-subsets (also summation indices); $|S|$ is the number of elements & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:ST]{p.~\pageref*{def:ST}}}\\
+$q$, $q_n$ & mean sign $\E(-1)^{|S\cap T|}$ of two random subsets & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:q]{p.~\pageref*{def:q}}}\\
+$\sigma$, $\crs\sigma$, $\tri\sigma$ & pairing of $2l$ points (chord diagram), number of crossing pairs of chords, number of mutually crossing triples & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:cr]{p.~\pageref*{def:cr}}}\\
+$M_{2l}(q)$, $Z_q(\beta)$ & moment and Laplace transform of the $q$-Gaussian law & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:M]{p.~\pageref*{def:M}}}\\
+$c$, $q_\infty$ & limit of $k/\sqrt n$, limit $e^{-2c^2}$ of $q_n$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:c]{p.~\pageref*{def:c}}}\\
+$q$-Gaussian law & probability law whose even moments are the chord sums $M_{2l}(q)$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:M]{p.~\pageref*{def:M}}}\\
+double-scaled limit & regime with $k^2/n$ tending to a constant, solved by chord diagrams & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:c]{p.~\pageref*{def:c}}}\\
+$O(\cdot)$ & bounded by a constant multiple as $n$ grows & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Oh]{p.~\pageref*{def:Oh}}}\\
+$\qt$, $\qt_n$ & the elementary parameter $e^{-2k^2/n}$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:qt]{p.~\pageref*{def:qt}}}\\
+$k_n$, $\beta_n$ & interaction order and inverse temperature as sequences in $n$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:kn]{p.~\pageref*{def:kn}}}\\
+$o(\cdot)$ & of smaller order than the argument & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:oh]{p.~\pageref*{def:oh}}}\\
+$\lambda$, $\lambda_n$, $\log$ & negative natural logarithm of the sign mean, $-\log q_n$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:lambda]{p.~\pageref*{def:lambda}}}\\
+$s$ & rescaled inverse temperature, with $\beta=s\lambda^{-3/2}$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:s]{p.~\pageref*{def:s}}}\\
+$\pi$, $\exp$, $e$ & circle constant, exponential function and its base & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:s]{p.~\pageref*{def:s}}}\\
+Schwarzian form & the dependence $s^{-3/2}e^{\pi^2/s}$ of the partition function on the rescaled temperature & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Sch]{p.~\pageref*{def:Sch}}}\\
+$C$ (cited estimate) & constant in the moment estimate of He & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:He]{p.~\pageref*{def:He}}}\\
+$\E\|H\|$ & mean operator norm of the Hamiltonian & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:norm]{p.~\pageref*{def:norm}}}\\
+$p$ (cited limit) & large-$p$ limit: large interaction order in the cited work & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:largep]{p.~\pageref*{def:largep}}}\\
+$\eps_{ST}$ & sign $(-1)^{|S\cap T|}$ in the commutation of $\Gamma_S$ and $\Gamma_T$ & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:eps]{p.~\pageref*{def:eps}}}\\
+$E_G$, $G$, $S_a$, $r$ & mean product of signs over the edges of a graph $G$ on $r$ vertices with random sets $S_a$; $a$ and $b$ label vertices & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:EG]{p.~\pageref*{def:EG}}}\\
+$G(\sigma)$ & crossing graph of a pairing $\sigma$ & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:Gsigma]{p.~\pageref*{def:Gsigma}}}\\
+$\nu$, $\nu_S$, $|\nu\rangle$, $\ell^2(\N^m)$ & occupation numbers, basis vectors and the Fock space, with $\N$ the nonnegative integers and the $k$-subsets ordered & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$a_S$, $a_S^*$, $e_S$, $\delta_{ST}$ & twisted annihilation and creation operators, unit occupation vector, Kronecker delta & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:aS]{p.~\pageref*{def:aS}}}\\
+$\Omega$, $a$, $a^*$, $x$ & vacuum vector, averaged operators and their sum $x=a+a^*$ & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:a]{p.~\pageref*{def:a}}}\\
+$\cF_h$, $h$ & span of the states with $h$ particles, particle number or height & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}\\
+$\langle\cdot,\cdot\rangle$, $\|\cdot\|$ & inner product and norm, with $\langle\Omega,x^{2l}\Omega\rangle$ the vacuum expectation & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:ip]{p.~\pageref*{def:ip}}}\\
+$(2l-1)!!$ & double factorial, the number of pairings & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:ff2]{p.~\pageref*{def:ff2}}}\\
+$\cE$, $\cE_{ST}$ & matrix of signs $(\eps_{ST}/m)$ & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:cE]{p.~\pageref*{def:cE}}}\\
+$t$ & real time in the unitary evolution & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:t]{p.~\pageref*{def:t}}}\\
+$\Var$ & variance & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:Var]{p.~\pageref*{def:Var}}}\\
+$\partial_{g_S}$, $A$, $B$ & derivative in a coupling; matrices $A$, $B$ in the inner product $\tau(A^*B)$ & \mbox{\S\ref{sec:fock}} & \mbox{\hyperref[def:dg]{p.~\pageref*{def:dg}}}\\
+$w_h$ & chord weight $1+q+\dots+q^h$ & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:w]{p.~\pageref*{def:w}}}\\
+Dyck path, height & path of particle numbers that never goes negative and returns to zero; its largest value is the height & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:Dyck]{p.~\pageref*{def:Dyck}}}\\
+$M^{\le D}_{2l}$, $D$ & moment restricted to paths of height at most $D$, the height bound & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:D]{p.~\pageref*{def:D}}}\\
+$u$ & constant unit vector & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:u]{p.~\pageref*{def:u}}}\\
+$\mathbb R$, $\mathbb R^m$ & the real numbers and real space of dimension $m$ & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:u]{p.~\pageref*{def:u}}}\\
+$\rho_+$, $\rho_-$, $\rho$ & spectral bounds of $\cE$ off $u$ and their sum & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:rho]{p.~\pageref*{def:rho}}}\\
+$f_N(a,b)$, $N$, $a$, $b$, $A$, $B$ & mean overlap sign of uniform random subsets $A$, $B$ of sizes $a$, $b$ of $N$ points & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:f]{p.~\pageref*{def:f}}}\\
+$D'$ & the smaller height bound $\min(D,l)$ & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:Dp]{p.~\pageref*{def:Dp}}}\\
+$(\cdot)_+$ & positive part of a number & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:plus]{p.~\pageref*{def:plus}}}\\
+$\psi_h$, $v_h$, $\beta_h$, $b_h$ & collective states, unit vectors, amplitudes ($\beta_h$ is not $\beta$), norm of the creation operator & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:vh]{p.~\pageref*{def:vh}}}\\
+$\phi$, $\Phi$ (norm bounds) & a vector of $\cF_h$ and the vector $(a_S\phi)_S$ & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:phiF]{p.~\pageref*{def:phiF}}}\\
+$\otimes$, $1$, $u^*$ & tensor product, identity operator, adjoint of the constant vector & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:phiF]{p.~\pageref*{def:phiF}}}\\
+$y_i$, $W$, $\zeta$, $D'$ (word) & letters of a word, product of weights over its up-steps, the number $\rho D'$, a height bound at most $l$ & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:wordlem]{p.~\pageref*{def:wordlem}}}\\
+$z_h$, $\gamma$, $p$, $\omega$ & error vector, coefficient along $v_h$, orthogonal part and its relative size ($\gamma$ is not a Majorana operator here) & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:word]{p.~\pageref*{def:word}}}\\
+$\gamma'$, $p'$, $\omega'$, $\delta$ & the same quantities after the next letter, relative loss at an up-step & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:prime]{p.~\pageref*{def:prime}}}\\
+$\alpha_j$, $j$ & eigenvalue of $\cE$ on the $j$-th Johnson component & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:alpha]{p.~\pageref*{def:alpha}}}\\
+$c_i$, $d_i$, $F(T)$, $S_0$, $1_{c_i\in T}$ & points, test function, test set and indicator of an event & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:cd]{p.~\pageref*{def:cd}}}\\
+$(x)_j$, $(k)_j$, $(n)_{2j}$ & falling factorials & \mbox{\S\ref{sec:bounds}} & \mbox{\hyperref[def:ff]{p.~\pageref*{def:ff}}}\\
+$\mu$, $r_j$ & ratio $k^2/n$ and a ratio of products & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:muk]{p.~\pageref*{def:muk}}}\\
+$r$, $e(G)$, $t(G)$, $O_r$, $O_l$ & numbers of vertices, edges and triangles of a graph; a subscript on $O$ names what the constant may depend on & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:graph]{p.~\pageref*{def:graph}}} \mbox{\hyperref[def:Ol]{p.~\pageref*{def:Ol}}}\\
+$\kappa(S,T)$, $F$ & centred sign $\eps_{ST}-q$ and a set of edges & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:kappa]{p.~\pageref*{def:kappa}}}\\
+$x$ (point) & a point of $\{1,\dots,n\}$ & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:types]{p.~\pageref*{def:types}}}\\
+$W(x)$, $W$, $N_W$, $N$, $|N|$, $N_*$, $d_a$, $Y_{ab}$, $P(N)$ & types of points ($W$ is a set of indices), their counts, overlaps and the law of the counts & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:types]{p.~\pageref*{def:types}}}\\
+$\phi(y)$, $\Phi(N)$ & centred sign of an overlap and its product over the edges & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:types]{p.~\pageref*{def:types}}}\\
+$\mu_s$, $s$ (index), $Q$ & Poisson means $k^s/n^{s-1}$ and the law of independent Poisson counts & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:mu]{p.~\pageref*{def:mu}}}\\
+$C$, $R$ (change of law) & constant and correction factor in $P(N)=C\,Q(N)R(N)$ & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:PN]{p.~\pageref*{def:PN}}}\\
+$\Delta$ & first-order part of the correction factor & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:Delta]{p.~\pageref*{def:Delta}}}\\
+$\E_P$, $\E_Q$ & expectation under the laws $P$ and $Q$ & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:EPQ]{p.~\pageref*{def:EPQ}}}\\
+$Y^0$, $\Delta_2$, $1_W$, $f$, $\eta$, $X$ (Poisson) & pair counts, their correction term, vector adding one to the three pairs of a triple, an edge, mean centred sign, a Poisson variable & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:Yzero]{p.~\pageref*{def:Yzero}}}\\
+$T_l(q)$ & polynomial $\sum_\sigma\tri\sigma\,q^{\crs\sigma-3}$ & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\
+$C$, $c'$ (limit) & positive constants in one estimate & \mbox{\S\ref{sec:corr}} & \mbox{\hyperref[def:cprime]{p.~\pageref*{def:cprime}}}\\
+$E_0$, $\theta$, $x=E_0\cos\theta$ & edge $2/\sqrt{1-q}$ of the support, the angle and the variable of the $q$-Gaussian law & \mbox{\S\ref{sec:low}} & \mbox{\hyperref[def:E0]{p.~\pageref*{def:E0}}}\\
+$(q;q)_\infty$, $(e^{2i\theta};q)_\infty$ & infinite $q$-Pochhammer products & \mbox{\S\ref{sec:low}} & \mbox{\hyperref[def:qpoch]{p.~\pageref*{def:qpoch}}}\\
+$\Z$, $r$ (summation) & the integers and the index of the Poisson summation & \mbox{\S\ref{sec:low}} & \mbox{\hyperref[def:thlem]{p.~\pageref*{def:thlem}}}\\
+$\sim$ & ratio of the two sides tends to one & \mbox{\S\ref{sec:low}} & \mbox{\hyperref[def:asym]{p.~\pageref*{def:asym}}}\\
+$\varrho$ & density of the angle $\theta$ & \mbox{\S\ref{sec:low}} & \mbox{\hyperref[def:rho2]{p.~\pageref*{def:rho2}}}\\
+$y$ & rescaled angle $\theta/\lambda$ & \mbox{\S\ref{sec:low}} & \mbox{\hyperref[def:y]{p.~\pageref*{def:y}}}\\
+$C$ (low temperature) & a positive constant & \mbox{\S\ref{sec:low}} & \mbox{\hyperref[def:Cz]{p.~\pageref*{def:Cz}}}\\
+$L$ (height lemma) & any cutoff on the order $l$ of the moments & \mbox{\S\ref{sec:low}} & \mbox{\hyperref[def:Lh]{p.~\pageref*{def:Lh}}}\\
+$X$, $L$, $\lfloor\cdot\rfloor$ & scaled edge $\beta E_0$, its integer part, the floor function & \mbox{\S\ref{sec:low}} & \mbox{\hyperref[def:X]{p.~\pageref*{def:X}}}\\
+$\lceil\cdot\rceil$ & the ceiling function, used to choose $D$ & \mbox{\S\ref{sec:low}} & \mbox{\hyperref[def:ceil]{p.~\pageref*{def:ceil}}}\\
+$\theta$ (exponent) & unknown optimal exponent & \mbox{\S\ref{sec:open}} & \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
+\end{longtable}
+
+\end{document}
